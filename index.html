@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tito House Store - Ropa y Calzado</title>
+
+  <!-- Iconos -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Navegación -->
+  <nav>
+    <h1 class="logo">Tito house</h1>
+
+    <div class="nav-icons">
+      <div class="hamburger-menu" id="hamburger-menu">
+        <i class="ri-menu-line"></i>
+      </div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Inicio</a></li>
+        <li><a href="#shoes">Zapatillas</a></li>
+        <li><a href="#shirts">Camisetas</a></li>
+        <li><a href="#variedad">Variedades</a></li>
+        <li><a href="#contact">Contacto</a></li>
+      </ul>
+
+      <div class="cart-icon" id="cart-icon">
+        <i class="ri-shopping-cart-2-line"></i>
+        <span class="cart-count">0</span>
+      </div>
+    </div>
+
+        <!-- Carrito -->
+    <div class="cart-dropdown" id="cart-dropdown">
+      <div class="cart-item-header">
+        <span>Producto</span>
+        <span></span>
+        <span>Precio</span>
+      </div>
+
+      <div class="cart-items" id="cart-items">
+        <div class="cart-item">
+          <img src="https://via.placeholder.com/50" alt="Producto" class="cart-item-img">
+          <span class="cart-item-name">Elisyam</span>
+          <span class="cart-item-price">$200</span>
+          <button class="remove-item-btn"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="cart-item">
+          <img src="https://via.placeholder.com/50" alt="Producto" class="cart-item-img">
+          <span class="cart-item-name">Elisyam</span>
+          <span class="cart-item-price">$200</span>
+          <button class="remove-item-btn"><i class="ri-close-line"></i></button>
+        </div>
+      </div>
+
+      <button class="continue-btn">Continuar</button>
+    </div>
+  </nav>
+
+  <!-- Modal Confirmación Pedido -->
+<div id="checklistModal" class="modal">
+  <div class="modal-content">
+    <!-- Cuadro rojo (Título) -->
+    <h2 class="modal-title">¿Quieres confirmar tu pedido?</h2>
+
+    <!-- Cuadro negro (lista del carrito) -->
+    <div id="pedidoResumen" class="pedido-resumen">
+      <!-- Aquí se llenan dinámicamente los productos con JS -->
+    </div>
+
+    <!-- Botones (azul y verde) -->
+    <div class="actions">
+      <button id="seguirComprandoBtn" class="btn btn-azul">Seguir comprando</button>
+      <button id="confirmarPedidoBtn" class="btn btn-verde">Confirmar pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Pago -->
+<div id="paymentModal" class="modal">
+  <div class="modal-content">
+    <h2 class="modal-title">Selecciona tu método de pago</h2>
+
+    <!-- Selector de métodos -->
+    <div class="payment-options">
+      <label>
+        <input type="radio" name="paymentMethod" value="tarjeta" checked>
+        Tarjeta de crédito/débito
+      </label>
+      <label>
+        <input type="radio" name="paymentMethod" value="paypal">
+        PayPal
+      </label>
+    </div>
+
+    <!-- Formulario Tarjeta -->
+    <form id="tarjetaForm" class="payment-form">
+      <input type="text" placeholder="Número de tarjeta" required>
+      <input type="text" placeholder="Nombre en la tarjeta" required>
+      <input type="month" placeholder="Fecha de expiración" required>
+      <input type="text" placeholder="CVV" required>
+      <button type="submit" class="btn btn-verde">Pagar con Tarjeta</button>
+    </form>
+
+    <!-- Formulario PayPal -->
+    <form id="paypalForm" class="payment-form" style="display:none;">
+      <input type="email" placeholder="Correo PayPal" required>
+      <input type="password" placeholder="Contraseña" required>
+      <button type="submit" class="btn btn-verde">Pagar con PayPal</button>
+    </form>
+
+    <!-- Botón cancelar -->
+    <button id="cancelPaymentBtn" class="btn btn-azul">Cancelar</button>
+  </div>
+</div>
+
+
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <video class="hero-video" src="public/Tito García - HYDRA (Vídeo Lyrics).webm" autoplay loop muted></video>
+    <div class="hero-content">
+      <h2>Moda que Define tu Estilo</h2>
+      <p>Descubre las últimas tendencias en moda y calzado para destacar en cualquier ocasión.</p>
+      <a href="#shoes" class="btn">Explorar Colección</a>
+    </div>
+  </section>
+
+  <!-- Productos: Zapatillas -->
+  <h2 class="section-title" id="shoes">Zapatilla destacada</h2>
+  <div class="products-grid">
+    <!-- Producto 1 -->
+    <div class="product-card" data-name="Zapatilla Deportiva Premium" data-price="89.99" data-img="images/shoe1.jpg">
+      <a href="#shoe1">
+        <img src="images/shoe1.jpg" alt="Zapatilla deportivo" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Zapatilla Deportiva Premium</h3>
+        <p class="product-price">$89.99</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+
+    <!-- Producto 2 -->
+    <div class="product-card" data-name="Zapatilla Casual Elegante" data-price="75.50" data-img="images/shoe2.jpg">
+      <a href="#shoe2">
+        <img src="images/shoe2.jpg" alt="Zapatilla casual" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Zapatilla Casual Elegante</h3>
+        <p class="product-price">$75.50</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+
+    <!-- Producto 3 -->
+    <div class="product-card" data-name="Producto en Desarrollo" data-price="00.00" data-img="images/shoe3.jpg">
+      <a href="#shoe3">
+        <img src="images/shoe3.jpg" alt="Producto en Desarrollo" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Producto en Desarrollo</h3>
+        <p class="product-price">$00.00</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Productos: Camisetas -->
+  <h2 class="section-title" id="shirts">Camisetas Populares</h2>
+  <div class="products-grid">
+    <!-- Camiseta 1 -->
+    <div class="product-card" data-name="Camiseta Básica Premium" data-price="29.99" data-img="images/shirt1.jpg">
+      <a href="#shirt1">
+        <img src="images/shirt1.jpg" alt="Camiseta básica" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Camiseta Básica Premium</h3>
+        <p class="product-price">$29.99</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+
+    <!-- Camiseta 2 -->
+    <div class="product-card" data-name="Camiseta Estampada Moderna" data-price="35.00" data-img="images/shirt2.jpg">
+      <a href="#shirt2">
+        <img src="images/shirt2.jpg" alt="Camiseta estampada" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Camiseta Estampada Moderna</h3>
+        <p class="product-price">$35.00</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+
+    <!-- Camiseta 3 -->
+    <div class="product-card" data-name="Camiseta Deportiva exclusiva" data-price="42.50" data-img="images/shirt3.jpg">
+      <a href="#shirt3">
+        <img src="images/shirt3.jpg" alt="Camiseta Deportiva exclusiva" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Camiseta Deportiva exclusiva</h3>
+        <p class="product-price">$42.50</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Productos: Variedad -->
+  <h2 class="section-title" id="variedad">Cosas Variadas</h2>
+  <div class="products-grid">
+    <!-- Funko 1 -->
+    <div class="product-card" data-name="Funko Hierro 4 Verano" data-price="29.99" data-img="images/funko1.jpg">
+      <a href="#funko1">
+        <img src="images/funko1.jpg" alt="Funko Hierro4" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Funko Hierro 4 Verano</h3>
+        <p class="product-price">$29.99</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+
+    <!-- Funko 2 -->
+    <div class="product-card" data-name="Funko Thomas Garcia" data-price="35.00" data-img="images/funko2.jpg">
+      <a href="#funko2">
+        <img src="images/funko2.jpg" alt="Funko Thomas Garcia" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Funko Thomas Garcia</h3>
+        <p class="product-price">$35.00</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+    
+
+    <!-- Funko 3 -->
+    <div class="product-card" data-name="Producto en desarrollo" data-price="00.00" data-img="images/funko3.jpg">
+      <a href="#funko3">
+        <img src="images/funko3.jpg" alt="Producto en desarrollo" class="product-img">
+      </a>
+      <div class="product-info">
+        <h3 class="product-title">Producto En desarrollo</h3>
+        <p class="product-price">$00.00</p>
+        <button class="btn add-to-cart">Añadir Al Carrito</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightboxes -->
+
+  <!-- Zapatillas -->
+  <div class="light-box" id="shoe1">
+    <div class="lightbox-nav">
+      <a href="#shoe3"><i class="ri-arrow-left-line"></i></a>
+      <a href="#shoe2"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/shoe1.jpg" alt="Zapatilla deportiva premium">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <div class="light-box" id="shoe2">
+    <div class="lightbox-nav">
+      <a href="#shoe1"><i class="ri-arrow-left-line"></i></a>
+      <a href="#shoe3"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/shoe2.jpg" alt="Zapatilla casual elegante">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <div class="light-box" id="shoe3">
+    <div class="lightbox-nav">
+      <a href="#shoe2"><i class="ri-arrow-left-line"></i></a>
+      <a href="#shoe1"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/shoe3.jpg" alt="Producto en desarrollo">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <!-- Camisetas -->
+  <div class="light-box" id="shirt1">
+    <div class="lightbox-nav">
+      <a href="#shirt3"><i class="ri-arrow-left-line"></i></a>
+      <a href="#shirt2"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/shirt1.jpg" alt="Camiseta básica premium">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <div class="light-box" id="shirt2">
+    <div class="lightbox-nav">
+      <a href="#shirt1"><i class="ri-arrow-left-line"></i></a>
+      <a href="#shirt3"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/shirt2.jpg" alt="Camiseta estampada moderna">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <div class="light-box" id="shirt3">
+    <div class="lightbox-nav">
+      <a href="#shirt2"><i class="ri-arrow-left-line"></i></a>
+      <a href="#shirt1"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/shirt3.jpg" alt="Camiseta deportiva exclusiva">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <!-- Funkos -->
+  <div class="light-box" id="funko1">
+    <div class="lightbox-nav">
+      <a href="#funko3"><i class="ri-arrow-left-line"></i></a>
+      <a href="#funko2"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/funko1.jpg" alt="Funko Hierro 4 Verano">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <div class="light-box" id="funko2">
+    <div class="lightbox-nav">
+      <a href="#funko1"><i class="ri-arrow-left-line"></i></a>
+      <a href="#funko3"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/funko2.jpg" alt="Funko Thomas Garcia">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+  <div class="light-box" id="funko3">
+    <div class="lightbox-nav">
+      <a href="#funko2"><i class="ri-arrow-left-line"></i></a>
+      <a href="#funko1"><i class="ri-arrow-right-line"></i></a>
+    </div>
+    <img src="images/funko3.jpg" alt="Producto en desarrollo">
+    <a href="#" class="close"><i class="ri-close-line"></i></a>
+  </div>
+
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-content">
+      <!-- Sección 1 -->
+      <div class="footer-section">
+        <h3>Tito House Store</h3>
+        <p>Tu destino para la moda y el calzado de calidad. Encuentra el estilo que te representa.</p>
+        <div class="social-icons">
+          <a href="https://www.youtube.com/@TitoGarcia13"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.youtube.com/watch?v=f_WuRfuMXQw"><i class="fa-brands fa-youtube"></i></a>
+          <a href="https://www.instagram.com/eltitosintho/"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://x.com/ELTITOSINTHO"><i class="fa-brands fa-twitter"></i></a>
+          <a href="https://kick.com/eltitosintho"><i class="fa-brands fa-kickstarter-k"></i></a>
+        </div>
+      </div>
+
+      <!-- Sección 2 -->
+      <div class="footer-section">
+        <h3>Enlaces Rápidos</h3>
+        <ul class="footer-links">
+          <li><a href="#home">Inicio</a></li>
+          <li><a href="#shoes">Zapatos</a></li>
+          <li><a href="#shirts">Camisetas</a></li>
+          <li><a href="#">Variedades</a></li>
+        </ul>
+      </div>
+
+      <!-- Sección 3 -->
+      <div class="footer-section">
+        <h3>Contacto</h3>
+        <p><i class="ri-map-pin-line"></i> Calle Principal 123, Ciudad</p>
+        <p><i class="ri-phone-line"></i> +123 456 7890</p>
+        <p><i class="ri-mail-line"></i> info@TitoHouseStore.com</p>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>&copy; 2025 TitoHouseStore. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/script.js"></script>
+  <script src="js/checklist.js"></script>
+<script src="js/payment.js"></script>
+
+  
+</body>
+</html>
